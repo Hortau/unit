@@ -63,6 +63,9 @@ func TestPressure(t *testing.T) {
 	assertFloatEqual(t, 101325.0/760.0, (1 * Torr).Pascals())
 	assertFloatEqual(t, 760, (1 * Atmosphere).Torrs())
 	assertFloatEqual(t, 10000.0*760.0/101325.0, (10000 * Pascal).Torrs())
-	assertFloatEqual(t, 1.4503683935719673, (10000 * Pascal).PoundsPerSquareInch())
+	assertFloatEqual(t, 1.450377377302092, (10000 * Pascal).PoundsPerSquareInch())
+	// 1 psi is 1 lbf on a square inch
+	assertFloatEqual(t, 6894.757293168362, (1 * PoundsPerSquareInch).Pascals())
+	assertFloatEqual(t, (1*PoundForce).Newtons()/(0.0254*0.0254), (1 * PoundsPerSquareInch).Pascals())
 	assertFloatEqual(t, 2.9529980164712323, (10000 * Pascal).InchOfMercury())
 }
