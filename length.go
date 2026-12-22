@@ -42,6 +42,9 @@ const (
 	Furlong = Chain * 10
 	Mile    = Foot * 5280
 
+	// US survey, slightly longer than the international foot
+	USSurveyFoot = Meter * 1200 / 3937
+
 	// US maritime
 	Fathom       = Foot * 6
 	Cable        = NauticalMile / 10
@@ -253,6 +256,23 @@ func (l Length) Hands() float64 {
 // Feet returns the length in ft
 func (l Length) Feet() float64 {
 	return float64(l / Foot)
+}
+
+// FromUSSurveyFeet returns a value in US survey feet for conversion.
+func FromUSSurveyFeet(val float64) Value {
+	return Value{val * float64(USSurveyFoot), length}
+}
+
+func toUSSurveyFeet(value Value) (float64, error) {
+	if value.unit != length {
+		return 0, ErrConversion
+	}
+	return Length(value.val).USSurveyFeet(), nil
+}
+
+// USSurveyFeet returns the length in US survey feet
+func (l Length) USSurveyFeet() float64 {
+	return float64(l / USSurveyFoot)
 }
 
 // Yards returns the length in yd

@@ -53,6 +53,11 @@ func TestLength(t *testing.T) {
 	assertFloatEqual(t, 54.6806649168854, (100 * Meter).Fathoms())
 	assertFloatEqual(t, 0.5399568034557236, (100 * Meter).Cables())
 
+	// US survey
+	assertFloatEqual(t, 1200, (3937 * USSurveyFoot).Meters())
+	assertFloatEqual(t, 3937, (1200 * Meter).USSurveyFeet())
+	assertFloatEqual(t, 0.999998, (1 * Foot).USSurveyFeet())
+
 	// US maritime
 	assertFloatEqual(t, 1.8288, (1 * Fathom).Meters())
 	assertFloatEqual(t, 185.2, (1 * Cable).Meters())

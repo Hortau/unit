@@ -18,6 +18,18 @@ func (s Speed) MetersPerSecond() float64 {
 	return float64(s)
 }
 
+// FromKilometersPerHour returns a value in km/h for conversion.
+func FromKilometersPerHour(val float64) Value {
+	return Value{val * float64(KilometersPerHour), speed}
+}
+
+func toKilometersPerHour(value Value) (float64, error) {
+	if value.unit != speed {
+		return 0, ErrConversion
+	}
+	return Speed(value.val).KilometersPerHour(), nil
+}
+
 // KilometersPerHour returns the speed in km/h
 func (s Speed) KilometersPerHour() float64 {
 	return float64(s / KilometersPerHour)
@@ -26,6 +38,18 @@ func (s Speed) KilometersPerHour() float64 {
 // FeetPerSecond returns the speed in ft/s
 func (s Speed) FeetPerSecond() float64 {
 	return float64(s / FeetPerSecond)
+}
+
+// FromMilesPerHour returns a value in mph for conversion.
+func FromMilesPerHour(val float64) Value {
+	return Value{val * float64(MilesPerHour), speed}
+}
+
+func toMilesPerHour(value Value) (float64, error) {
+	if value.unit != speed {
+		return 0, ErrConversion
+	}
+	return Speed(value.val).MilesPerHour(), nil
 }
 
 // MilesPerHour returns the speed in mph
