@@ -66,7 +66,12 @@ func TestVolume(t *testing.T) {
 	assertFloatEqual(t, 1e0, (1 * CubicFoot).CubicFeet())
 	assertFloatEqual(t, 0.037037037037037035, (1 * CubicFoot).CubicYards())
 	assertFloatEqual(t, 1.8342646506386176e-10, (1 * CubicYard).CubicMiles())
-	assertFloatEqual(t, 9.391362885602761e-8, (1 * CubicYard).CubicFurlongs())
+	assertFloatEqual(t, 9.391435011269722e-8, (1 * CubicYard).CubicFurlongs())
+
+	// A furlong is exactly 1/8 of a mile, so a cubic furlong is exactly
+	// 1/8^3 = 1/512 of a cubic mile.
+	assertFloatEqual(t, 512.0, (1 * CubicMile).CubicFurlongs())
+
 	assertFloatEqual(t, 0.009728558185306147, (1 * CubicMeter).AcreInches())
 	assertFloatEqual(t, 0.0008107131821088457, (1 * CubicMeter).AcreFeet())
 
